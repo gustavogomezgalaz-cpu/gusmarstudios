@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciberseguridad para tiendas online · GusMar Studios</title>
+<meta name="description" content="Revisamos la seguridad de las compras de tu tienda online: precios, carrito, cupones, pagos, roles y cuentas. Te entregamos lo que encontramos y cómo resolverlo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gusmarstudios.com/seguridad/">
+<meta name="theme-color" content="#060708">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GusMar Studios">
+<meta property="og:title" content="Te ayudamos a proteger tu negocio.">
+<meta property="og:description" content="Ciberseguridad para tiendas online: revisamos que cada compra en tu tienda sea segura y te mostramos cómo cerrar cada puerta.">
+<meta property="og:url" content="https://gusmarstudios.com/seguridad/">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://gusmarstudios.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/marca.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<!-- ═══ LA LINEA DE CIBERSEGURIDAD (30-11-2026) ═══
+     Segundo mundo del estudio, al lado de las apps educativas. Estetica de
+     terminal (negro, blanco y un rojo de alerta) pero SOBRIA: el que compra es
+     un dueño de tienda o su gerente, no un fan del hacking. El efecto se gasta
+     en UN lugar (la terminal del heroe); el resto es limpio.
+
+     🚨 TODO LO QUE DICE ESTA PAGINA TIENE QUE SER VERDAD. En seguridad un dato
+     inventado (clientes, cifras, certificaciones, logos) hunde la credibilidad
+     entera. La confianza se gana mostrando que se SABE: la peticion real de la
+     terminal, el vocabulario tecnico al pie de cada trampa, el informe de
+     muestra y las reglas del trabajo. Lo que se ofrece hoy: la seguridad de las
+     COMPRAS de una tienda online. Redes e infraestructura NO, y no se nombran. -->
+<style>
+@font-face { font-family: 'Bricolage Grotesque'; src: url('/fuentes/bricolage-grotesque.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('/fuentes/ibm-plex-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('/fuentes/ibm-plex-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('/fuentes/ibm-plex-sans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fuentes/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fuentes/ibm-plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+/* Una sola paleta oscura, pintada explicita: no depende del tema del visitante. */
+:root {
+  --fondo: #060708;
+  --panel: #0C0E10;
+  --panel-2: #101316;
+  --linea: #1E2226;
+  --linea-2: #2A2F34;
+  --texto: #ECEAE6;
+  --suave: #A9ACB0;
+  --tenue: #7C8187;
+  --rojo: #FF3B3F;
+  --rojo-tenue: rgba(255, 59, 63, .12);
+  --verde: #3DDC97;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+/* Lineas de barrido de monitor, casi invisibles: ambiente, no efecto. */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; border-radius: 4px; }
+.envoltura { width: min(1140px, 100% - 32px); margin-inline: auto; }
+.mono { font-family: var(--mono); }
+.rotulo { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--rojo); }
+.rotulo::before { content: "// "; color: var(--tenue); }
+
+/* ---------- Cabecera ---------- */
+.cabecera { position: sticky; top: 0; z-index: 20; background: rgba(6, 7, 8, .85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
+.nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+.logotipo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+.logotipo svg { width: 28px; height: 28px; flex: none; }
+.logotipo small { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--tenue); letter-spacing: .02em; }
+.logotipo small b { color: var(--rojo); font-weight: 400; }
+.nav .espaciador { flex: 1; }
+.nav .enlaces { display: flex; gap: 22px; font-size: 14px; color: var(--suave); }
+.nav .enlaces a { text-decoration: none; }
+.nav .enlaces a:hover { color: var(--texto); }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 22px; border-radius: 6px; text-decoration: none;
+  background: var(--texto); color: #060708; font-weight: 600; font-size: 16px;
+  border: 1px solid var(--texto); transition: background .2s ease, color .2s ease;
+}
+.boton:hover { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.boton.chico { padding: 8px 14px; font-size: 14px; }
+.boton.fantasma { background: transparent; color: var(--texto); border-color: var(--linea-2); }
+.boton.fantasma:hover { border-color: var(--texto); background: transparent; color: var(--texto); }
+
+/* ---------- Escena: el diamante en su vitrina ---------- */
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+section.escena { padding: 0; border-top: 0; position: relative; height: 100vh; height: 100svh; background: #000; }
+.escena-viva section.escena { height: 330vh; }
+.escena-escenario { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
+.escena-poster, .escena-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.escena-poster { object-fit: cover; object-position: 52% 50%; }
+.escena-viva .escena-poster { opacity: 0; transition: opacity .4s ease; }
+.escena-viva.escena-lista .escena-poster { opacity: 0; }
+/* Viñeta: el borde se funde con el negro de la pagina, abajo sobre todo. */
+.escena-escenario::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(120% 90% at 55% 55%, transparent 55%, rgba(0,0,0,.6) 100%), linear-gradient(to bottom, transparent 78%, var(--fondo) 100%); }
+.escena-texto { position: absolute; z-index: 2; left: 0; right: 0; width: min(1140px, 100% - 32px); margin-inline: auto; pointer-events: none; text-shadow: 0 2px 24px rgba(0,0,0,.8); }
+.escena-t1 { top: clamp(92px, 15vh, 160px); }
+.escena-t1 h1 { max-width: 12ch; font-size: clamp(40px, 5.4vw, 78px); }
+.escena-t2 { bottom: clamp(48px, 13vh, 140px); opacity: 1; }
+.escena-viva .escena-t2 { opacity: var(--t2, 0); transform: translateY(calc((1 - var(--t2, 0)) * 16px)); }
+.escena-grande { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(40px, 5.2vw, 80px); max-width: 9.5ch; line-height: 1; letter-spacing: -.035em; }
+.escena-estado { margin: 14px 0 0; font-family: var(--mono); font-size: 14px; color: var(--suave); }
+.escena-estado .mal { color: var(--rojo); }
+.escena-estado .bien { color: var(--verde); }
+.escena-pista { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--tenue); display: none; }
+.escena-viva .escena-pista { display: block; opacity: var(--pista, 1); }
+.escena-pista span { display: inline-block; animation: pista 1.6s ease-in-out infinite; }
+@keyframes pista { 50% { transform: translateY(4px); } }
+.heroe-titulo { margin: 14px 0 0; max-width: 16ch; }
+@media (max-width: 640px) {
+  .escena-t1 { top: 84px; }
+  .escena-t2 { bottom: 28px; }
+  .escena-estado { font-size: 12.5px; }
+}
+
+/* ---------- Heroe ---------- */
+.heroe { padding: 76px 0 92px; position: relative; overflow: hidden; }
+.heroe::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(50% 60% at 80% 30%, rgba(255, 59, 63, .07), transparent 70%),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(var(--linea) 1px, transparent 1px) 0 0 / 64px 64px;
+  mask-image: radial-gradient(70% 80% at 60% 40%, #000 0%, transparent 80%);
+  opacity: .5;
+}
+.heroe .envoltura { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+h1 {
+  margin: 20px 0 0; font-family: var(--display); font-weight: 800;
+  font-size: clamp(40px, 5.6vw, 70px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance;
+}
+/* El unico glitch de la pagina: un temblor corto cada tanto, no un parpadeo. */
+.glitch { position: relative; display: inline-block; color: var(--texto); }
+.glitch::before, .glitch::after {
+  content: attr(data-texto); position: absolute; inset: 0; pointer-events: none; opacity: 0;
+}
+.glitch::before { color: var(--rojo); animation: glitch-a 7s steps(1) infinite; }
+.glitch::after { color: #5CE1E6; animation: glitch-b 7s steps(1) infinite; }
+@keyframes glitch-a { 0%, 93%, 100% { opacity: 0; transform: none; } 94% { opacity: .8; transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); } 96% { opacity: .8; transform: translate(2px, -1px); clip-path: inset(60% 0 8% 0); } }
+@keyframes glitch-b { 0%, 93%, 100% { opacity: 0; transform: none; } 94.5% { opacity: .7; transform: translate(3px, 0); clip-path: inset(40% 0 30% 0); } 96.5% { opacity: .7; transform: translate(-2px, 1px); clip-path: inset(5% 0 70% 0); } }
+.bajada { margin: 24px 0 0; max-width: 52ch; font-size: 19px; color: var(--suave); }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+/* La terminal: un ataque al carrito, contado como se ve de verdad. */
+.terminal { margin: 0; background: #0A0C0E; border: 1px solid var(--linea-2); border-radius: 10px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 59, 63, .05); }
+.terminal-barra { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--linea); font-family: var(--mono); font-size: 12px; color: var(--tenue); }
+.terminal-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--linea-2); }
+.terminal-barra span { margin-left: 8px; }
+.terminal pre {
+  margin: 0; padding: 18px 18px 20px; min-height: 330px; font-family: var(--mono); font-size: 13.5px; line-height: 1.65;
+  color: var(--suave); white-space: pre-wrap; word-break: break-word;
+}
+.terminal .cmd { color: var(--texto); }
+.terminal .pr { color: var(--tenue); }
+.terminal .mal { color: var(--rojo); }
+.terminal .bien { color: var(--verde); }
+.terminal .cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--texto); animation: cursor 1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }
+.terminal figcaption { padding: 12px 18px 14px; border-top: 1px solid var(--linea); font-size: 14px; color: var(--tenue); }
+
+/* ---------- Secciones ---------- */
+section { padding: 96px 0; border-top: 1px solid var(--linea); }
+h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; max-width: 22ch; }
+.intro { margin: 18px 0 0; max-width: 62ch; color: var(--suave); }
+
+/* Noticias reales: fecha y medio en mono, titular propio, enlace a la fuente. */
+.noticias { margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.noticia { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px; background: var(--panel); border: 1px solid var(--linea); border-top: 2px solid var(--rojo); border-radius: 4px 4px 10px 10px; }
+.noticia .meta { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--tenue); }
+.noticia .meta span { color: var(--tenue); opacity: .8; }
+.noticia h3 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+.noticia p { margin: 0; color: var(--suave); font-size: 15px; line-height: 1.55; }
+.noticia a { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 13px; color: var(--texto); text-decoration: none; }
+.noticia a:hover { color: var(--rojo); }
+.actualizado { margin: 18px 0 0; font-size: 12px; color: var(--tenue); }
+
+/* Bitacora: lo que se revisa en cada compra, corriendo como un monitor. */
+.bitacora { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); background: var(--panel); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.bitacora-pista { display: flex; width: max-content; animation: bitacora 60s linear infinite; }
+.bitacora ul { display: flex; gap: 40px; margin: 0; padding: 14px 20px; list-style: none; font-family: var(--mono); font-size: 13px; color: var(--suave); white-space: nowrap; }
+.bitacora li::before { content: "✔  "; color: var(--verde); }
+@keyframes bitacora { to { transform: translateX(-50%); } }
+
+.etapa .tarjeta, .noticia, .paso { transition: border-color .25s ease; }
+.etapa .tarjeta:hover, .paso:hover { border-color: rgba(61, 220, 151, .35); }
+
+/* El recorrido de una compra: las trampas en el orden en que pasan. */
+.recorrido { position: relative; margin: 56px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.recorrido::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 1px; background: linear-gradient(90deg, var(--linea-2), var(--rojo) 50%, var(--linea-2)); opacity: .6; }
+.etapa { position: relative; }
+.etapa .nodo { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--fondo); border: 1px solid var(--linea-2); font-family: var(--mono); font-size: 13px; color: var(--texto); }
+.etapa .nodo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rojo); box-shadow: 0 0 0 4px var(--rojo-tenue); }
+.etapa .tarjeta { margin-top: 18px; padding: 20px 18px; background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; height: calc(100% - 52px); display: flex; flex-direction: column; }
+.etapa h3 { margin: 0 0 8px; font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+.etapa p { margin: 0; color: var(--suave); font-size: 15px; line-height: 1.55; }
+.etapa .ejemplo { margin-top: 14px; color: var(--texto); font-size: 14px; }
+.etapa .tecnico { margin-top: auto; padding-top: 14px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .02em; color: var(--tenue); }
+
+/* Informe de muestra: lo que el cliente recibe, con datos de ejemplo. */
+.informe-rejilla { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+.hallazgo { background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; font-size: 15px; }
+.hallazgo .cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--linea); font-family: var(--mono); font-size: 12px; color: var(--tenue); }
+.sev { padding: 3px 10px; border-radius: 4px; background: var(--rojo-tenue); color: var(--rojo); border: 1px solid rgba(255, 59, 63, .35); letter-spacing: .08em; }
+.hallazgo .cuerpo { padding: 20px; display: grid; gap: 16px; }
+.hallazgo h3 { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 800; letter-spacing: -.015em; }
+.hallazgo dl { margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 10px 16px; }
+.hallazgo dt { font-family: var(--mono); font-size: 12px; color: var(--tenue); padding-top: 2px; }
+.hallazgo dd { margin: 0; color: var(--suave); }
+.hallazgo dd b { color: var(--texto); font-weight: 600; }
+.hallazgo .nota { padding: 12px 20px; border-top: 1px dashed var(--linea-2); font-family: var(--mono); font-size: 12px; color: var(--tenue); }
+
+/* Pasos y reglas */
+.pasos { margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: paso; }
+.paso { padding: 22px 20px; border: 1px solid var(--linea); border-radius: 10px; background: var(--panel-2); }
+.paso::before { counter-increment: paso; content: "[0" counter(paso) "]"; font-family: var(--mono); font-size: 13px; color: var(--rojo); }
+.paso h3 { margin: 12px 0 8px; font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -.015em; }
+.paso p { margin: 0; color: var(--suave); font-size: 15px; }
+.reglas { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.reglas li { padding: 18px 20px; border-left: 2px solid var(--rojo); background: linear-gradient(90deg, var(--rojo-tenue), transparent 70%); }
+.reglas b { display: block; margin-bottom: 4px; font-family: var(--display); font-size: 17px; font-weight: 800; }
+.reglas span { color: var(--suave); font-size: 15px; }
+
+.cierre { text-align: center; }
+.cierre h2 { margin-inline: auto; }
+.cierre .intro { margin-inline: auto; }
+.cierre .acciones { justify-content: center; }
+.correo { margin-top: 18px; font-family: var(--mono); font-size: 14px; color: var(--tenue); }
+.correo a { color: var(--texto); }
+
+.pie { border-top: 1px solid var(--linea); padding: 32px 0 40px; color: var(--tenue); font-size: 14px; }
+.pie .envoltura { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.pie a { color: var(--suave); }
+
+/* ---------- Pantallas medianas y telefono ---------- */
+/* ---------- Entradas al hacer scroll ----------
+   Solo si corre el JS (pone .revelar en <html>): sin JS todo se ve quieto.
+   Las tarjetas llegan "desde el fondo": atras, inclinadas y desenfocadas. */
+.revelar .rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .8s ease, border-color .25s ease;
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.revelar .rv-fondo { transform: perspective(900px) translate3d(0, 40px, -160px) rotateX(10deg); filter: blur(6px); transform-origin: 50% 100%; }
+.revelar .rv.visto { opacity: 1; transform: none; filter: none; }
+.revelar .recorrido::before { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.6,0,.2,1) .2s; }
+.revelar .recorrido.visto::before { transform: scaleX(1); }
+
+@media (max-width: 1000px) {
+  .heroe .envoltura, .informe-rejilla { grid-template-columns: 1fr; gap: 44px; }
+  .recorrido { grid-template-columns: 1fr; gap: 0; }
+  .recorrido::before { left: 17px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: linear-gradient(var(--linea-2), var(--rojo) 50%, var(--linea-2)); }
+  .revelar .recorrido::before { transform: scaleY(0); transform-origin: 50% 0; }
+  .revelar .recorrido.visto::before { transform: scaleY(1); }
+  .etapa { padding: 0 0 22px; }
+  .etapa .tarjeta { height: auto; margin-left: 36px; margin-top: 12px; }
+  .pasos, .noticias { grid-template-columns: 1fr 1fr; }
+  .reglas { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .nav .enlaces, .logotipo small { display: none; }
+  .heroe { padding: 44px 0 64px; }
+  .bajada { font-size: 17px; }
+  section { padding: 68px 0; }
+  .pasos, .noticias { grid-template-columns: 1fr; }
+  .terminal pre { font-size: 12.5px; min-height: 300px; }
+  .hallazgo dl { grid-template-columns: 1fr; gap: 2px 0; }
+  .hallazgo dd { margin-bottom: 10px; }
+  .acciones .boton { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after { animation: none; }
+  .terminal .cursor { animation: none; }
+  .bitacora-pista { animation: none; }
+  .boton { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <nav class="nav envoltura" aria-label="Principal">
+    <a href="/" class="logotipo" aria-label="GusMar Studios, ir al inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <g transform="translate(32 32)">
+          <g transform="translate(-11 1) rotate(-11)"><rect x="-12" y="-12" width="24" height="24" rx="6.8" fill="#C08B0A" stroke="#060708" stroke-width="3"/></g>
+          <g transform="translate(11 1) rotate(11)"><rect x="-12" y="-12" width="24" height="24" rx="6.8" fill="#12A0AC" stroke="#060708" stroke-width="3"/></g>
+          <g transform="translate(0 -2)"><rect x="-13" y="-13" width="26" height="26" rx="7.4" fill="#7C80FF" stroke="#060708" stroke-width="3"/></g>
+        </g>
+      </svg>
+      GusMar Studios <small><b>/</b>seguridad</small>
+    </a>
+    <div class="espaciador"></div>
+    <div class="enlaces">
+      <a href="#que-probamos">Qué probamos</a>
+      <a href="#informe">Qué recibes</a>
+      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="/">Apps educativas</a>
+    </div>
+    <a class="boton chico" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20tienda%20online">Escríbenos</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- LA ESCENA (30-11-2026): una mano con guante va por un diamante en su
+       vitrina; al llegar al vidrio se enciende la proteccion y se retira.
+       Clip de Veo (Flow) partido en 94 cuadros (escena/NNN.webp, 1,5 MB) que
+       avanzan con el scroll; la rejilla laser se dibuja ENCIMA en el lienzo,
+       calzada a la vitrina (no la invento la IA). Sin JS o con movimiento
+       reducido queda un cuadro fijo con todo el texto. -->
+  <section class="escena" id="escena" aria-label="Una mano intenta llevarse un diamante de su vitrina y la protección la detiene">
+    <div class="escena-escenario">
+      <img class="escena-poster" src="escena/040.webp" alt="" width="1280" height="720" fetchpriority="high">
+      <canvas class="escena-lienzo" aria-hidden="true"></canvas>
+      <div class="escena-texto escena-t1">
+        <span class="rotulo">ciberseguridad para tiendas online</span>
+        <h1>Te ayudamos a proteger tu negocio.</h1>
+      </div>
+      <div class="escena-texto escena-t2" aria-hidden="true">
+        <p class="escena-grande"><span class="glitch" data-texto="Nadie se lleva lo tuyo.">Nadie se lleva lo tuyo.</span></p>
+        <p class="escena-estado"><span class="mal">✖ acceso denegado</span> · <span class="bien">intento registrado</span></p>
+      </div>
+      <p class="escena-pista" aria-hidden="true">baja <span>↓</span></p>
+    </div>
+  </section>
+
+  <div class="heroe">
+    <div class="envoltura">
+      <div>
+        <span class="rotulo">lo que hacemos</span>
+        <h2 class="heroe-titulo">Tu producto se vende al precio que tú pones.</h2>
+        <p class="bajada">
+          Revisamos la seguridad de tu tienda online para que cada venta se cobre como
+          corresponde: el carrito, los precios, los cupones, el pago y las cuentas de tus
+          clientes. Si encontramos una puerta abierta, te mostramos cómo cerrarla.
+        </p>
+        <div class="acciones">
+          <a class="boton" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20tienda%20online">Protejamos tu tienda</a>
+          <a class="boton fantasma" href="#que-probamos">Qué probamos</a>
+        </div>
+      </div>
+
+      <!-- La terminal escribe sola (ver el script al final). Sin JS o con
+           movimiento reducido se ve completa: el contenido esta en el HTML. -->
+      <figure class="terminal">
+        <div class="terminal-barra" aria-hidden="true"><i></i><i></i><i></i><span>prueba — carrito</span></div>
+        <pre id="consola" aria-label="Ejemplo de ataque al carrito: alguien intercepta la compra de un producto, cambia el precio de 49.990 a 3 pesos y la tienda la rechaza"><span class="pr">$</span> <span class="cmd">interceptar --tienda tienda-demo</span>
+<span class="pr">&gt;</span> POST /carrito/pagar
+  { "producto": "SKU-2041",
+    "cantidad": 1,
+    "precio": <span class="cmd">49990</span> }
+<span class="pr">$</span> <span class="cmd">editar precio=3</span>
+  { "producto": "SKU-2041",
+    "cantidad": 1,
+    "precio": <span class="mal">3</span> }
+<span class="pr">$</span> <span class="cmd">enviar</span>
+<span class="mal">✖ 409  precio no coincide con el catálogo</span>
+<span class="bien">✔ pedido rechazado · intento registrado</span></pre>
+        <figcaption>Así se ve un ataque al carrito. Nuestro trabajo es que tu tienda conteste así.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Decorativa: lo mismo se explica en "Que probamos". La lista va dos
+       veces para que la cinta de la vuelta sin salto. -->
+  <div class="bitacora" aria-hidden="true">
+    <div class="bitacora-pista">
+      <ul>
+        <li>precio recalculado en el servidor</li>
+        <li>total igual al del catálogo</li>
+        <li>cupón de un solo uso</li>
+        <li>cantidades negativas rechazadas</li>
+        <li>pago confirmado por la pasarela</li>
+        <li>pedido visible solo para su dueño</li>
+        <li>rol sin cambios desde el navegador</li>
+        <li>panel de administración cerrado</li>
+        <li>intentos repetidos frenados</li>
+      </ul>
+      <ul>
+        <li>precio recalculado en el servidor</li>
+        <li>total igual al del catálogo</li>
+        <li>cupón de un solo uso</li>
+        <li>cantidades negativas rechazadas</li>
+        <li>pago confirmado por la pasarela</li>
+        <li>pedido visible solo para su dueño</li>
+        <li>rol sin cambios desde el navegador</li>
+        <li>panel de administración cerrado</li>
+        <li>intentos repetidos frenados</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Casos REALES, publicados por la prensa, cada uno con su enlace. Se
+       revisan a mano: si una nota se cae o queda vieja, se cambia, y se
+       actualiza la fecha de "actualizado al". Nada de cifras sin fuente. -->
+  <section id="hoy" class="hoy">
+    <div class="envoltura">
+      <span class="rotulo">lo que está pasando</span>
+      <h2>Este año les pasó a tiendas de todos los tamaños.</h2>
+      <p class="intro">Casos reales de 2026, contados por la prensa. Ninguno necesitó romper la tienda: les bastó una puerta abierta.</p>
+      <div class="noticias">
+        <article class="noticia">
+          <p class="meta"><time datetime="2026-11-02">02·11·2026</time> · The Clinic</p>
+          <h3>$79 millones en compras con tarjetas robadas en Lider.cl</h3>
+          <p>Probaban varias tarjetas robadas en un mismo pedido hasta que una pasaba. El antifraude frenó otros 693 intentos.</p>
+          <a href="https://www.theclinic.cl/2026/11/02/walmart-chile-detecta-fraude-en-compras-por-internet-transacciones-no-autorizadas-causaron-un-perjuicio-de-79-millones/" rel="noopener" target="_blank">Leer la nota →</a>
+        </article>
+        <article class="noticia">
+          <p class="meta"><time datetime="2026-09-22">22·09·2026</time> · Forbes Argentina</p>
+          <h3>600.000 tarjetas copiadas en el momento de pagar</h3>
+          <p>Un atacante automatizó con IA la inyección de código que copia las tarjetas en las páginas de pago de más de 100 sitios.</p>
+          <a href="https://www.forbesargentina.com/innovacion/utilizo-inteligencia-artificial-atacar-mas-100-empresas-robo-600000-numeros-tarjetas-credito-n98451" rel="noopener" target="_blank">Leer la nota →</a>
+        </article>
+        <article class="noticia">
+          <p class="meta"><time datetime="2026-11-02">02·11·2026</time> · SecurityWeek <span>(en inglés)</span></p>
+          <h3>Revolve: las tarjetas guardadas de 200.000 clientes</h3>
+          <p>Entraron a la tienda de moda y se llevaron nombre, dirección y datos de la tarjeta que los clientes tenían guardada en su cuenta.</p>
+          <a href="https://www.securityweek.com/revolve-data-breach-impacts-at-least-180000-people/" rel="noopener" target="_blank">Leer la nota →</a>
+        </article>
+        <article class="noticia">
+          <p class="meta"><time datetime="2026-09-21">21·09·2026</time> · BleepingComputer <span>(en inglés)</span></p>
+          <h3>BigCommerce: la puerta fue una app instalada en la tienda</h3>
+          <p>Robaron la clave de una app de terceros y desde ahí sacaron los datos de los clientes de varias tiendas.</p>
+          <a href="https://bleepingcomputer.com/news/security/bigcommerce-alerts-merchants-of-data-breach-linked-to-ribon-apps" rel="noopener" target="_blank">Leer la nota →</a>
+        </article>
+      </div>
+      <p class="actualizado mono">actualizado al 30·11·2026</p>
+    </div>
+  </section>
+
+  <section id="que-probamos">
+    <div class="envoltura">
+      <span class="rotulo">qué probamos</span>
+      <h2>Las trampas que más cuestan pasan al momento de comprar.</h2>
+      <p class="intro">
+        Quien ataca una tienda online no siempre quiere romperla: muchas veces solo quiere
+        comprar distinto de como tú vendes. Recorremos la compra paso a paso, buscando esas
+        puertas antes que ellos.
+      </p>
+
+      <ol class="recorrido">
+        <li class="etapa">
+          <span class="nodo">carrito</span>
+          <div class="tarjeta">
+            <h3>Precios que cambian en el camino</h3>
+            <p>Si el precio viaja desde el navegador, alguien lo edita. Tu tienda tiene que cobrar el que tú pusiste.</p>
+            <p class="ejemplo">Un producto de $49.990, pagado a $3.</p>
+            <span class="tecnico">manipulación de parámetros</span>
+          </div>
+        </li>
+        <li class="etapa">
+          <span class="nodo">descuentos</span>
+          <div class="tarjeta">
+            <h3>Cupones que no se agotan</h3>
+            <p>Descuentos que se usan una y otra vez, que se suman entre sí o cantidades que restan al total.</p>
+            <p class="ejemplo">Un cupón de bienvenida usado 200 veces.</p>
+            <span class="tecnico">lógica de negocio · condiciones de carrera</span>
+          </div>
+        </li>
+        <li class="etapa">
+          <span class="nodo">pago</span>
+          <div class="tarjeta">
+            <h3>Pagos que nunca pasaron</h3>
+            <p>Un pedido queda pagado solo cuando el pago de verdad se confirmó, no porque alguien lo avisó.</p>
+            <p class="ejemplo">Un despacho que sale sin que entre la plata.</p>
+            <span class="tecnico">confirmación de pago falsificada</span>
+          </div>
+        </li>
+        <li class="etapa">
+          <span class="nodo">pedidos</span>
+          <div class="tarjeta">
+            <h3>Pedidos que no son tuyos</h3>
+            <p>Nadie puede ver ni cambiar el pedido, la dirección o los datos de otro cliente.</p>
+            <p class="ejemplo">Ver el pedido #10483 estando en el #10482.</p>
+            <span class="tecnico">referencias directas inseguras (IDOR)</span>
+          </div>
+        </li>
+        <li class="etapa">
+          <span class="nodo">cuentas</span>
+          <div class="tarjeta">
+            <h3>Clientes que se vuelven administradores</h3>
+            <p>Nadie puede cambiarse el rol ni entrar al panel donde se fijan los precios.</p>
+            <p class="ejemplo">Un cliente con permisos de administrador.</p>
+            <span class="tecnico">escalamiento de privilegios</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="informe">
+    <div class="envoltura informe-rejilla">
+      <div>
+        <span class="rotulo">qué recibes</span>
+        <h2>Cada hallazgo, explicado para quien decide y para quien lo arregla.</h2>
+        <p class="intro">
+          Un informe con lo que encontramos, qué tan grave es, cuánto te podía costar y los
+          pasos para cerrarlo. Escrito para que lo entienda el dueño de la tienda y lo pueda
+          ejecutar quien la programa.
+        </p>
+      </div>
+      <!-- Hallazgo de MUESTRA, con datos de ejemplo y rotulado como tal. -->
+      <article class="hallazgo" aria-label="Ejemplo de un hallazgo del informe">
+        <div class="cab"><span>HALLAZGO 03 · ejemplo</span><span class="sev">CRÍTICO</span></div>
+        <div class="cuerpo">
+          <h3>El carrito acepta el precio que manda el navegador</h3>
+          <dl>
+            <dt>Qué pasa</dt><dd>Al pagar, la tienda usa el precio que llega en la compra en vez del precio de su catálogo.</dd>
+            <dt>Qué arriesga</dt><dd><b>Cualquier producto se puede pagar al precio que el comprador quiera.</b></dd>
+            <dt>Cómo se prueba</dt><dd>Interceptamos la compra, cambiamos el precio y el pedido se creó igual.</dd>
+            <dt>Cómo se cierra</dt><dd>Calcular el total en el servidor, con el precio del catálogo, y rechazar el pedido si no coincide.</dd>
+          </dl>
+        </div>
+        <div class="nota">Hallazgo de muestra con datos de ejemplo. Los informes reales son confidenciales.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="como-trabajamos">
+    <div class="envoltura">
+      <span class="rotulo">cómo trabajamos</span>
+      <h2>Revisamos tu tienda paso a paso, sin interrumpir tus ventas.</h2>
+      <ol class="pasos">
+        <li class="paso"><h3>Conversamos</h3><p>Nos cuentas cómo vende tu tienda y acordamos qué se prueba y cuándo.</p></li>
+        <li class="paso"><h3>Revisamos</h3><p>Probamos cada paso de la compra para encontrar por dónde se podría hacer trampa.</p></li>
+        <li class="paso"><h3>Te lo explicamos</h3><p>El informe, y una conversación para revisar cada hallazgo contigo y tu equipo.</p></li>
+        <li class="paso"><h3>Comprobamos</h3><p>Cuando lo arreglan, volvemos a probar para confirmar que la puerta quedó cerrada.</p></li>
+      </ol>
+      <ul class="reglas">
+        <li><b>Solo con tu autorización</b><span>Por escrito, con el alcance y las fechas acordadas antes de empezar.</span></li>
+        <li><b>Sin dañar tu tienda</b><span>Probamos sin interrumpir tus ventas ni tocar los datos de tus clientes reales.</span></li>
+        <li><b>Confidencial</b><span>Lo que encontramos es tuyo: no se publica ni se comparte con nadie.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="envoltura">
+      <span class="rotulo">¿vendes por internet?</span>
+      <h2>Tú vende tranquilo. Nosotros revisamos.</h2>
+      <p class="intro">Cuéntanos de tu tienda y te decimos cómo la podemos probar.</p>
+      <div class="acciones">
+        <a class="boton" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20tienda%20online">Protejamos tu tienda</a>
+      </div>
+      <p class="correo">o escríbenos a <a href="mailto:contacto@gusmarstudios.com">contacto@gusmarstudios.com</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>GusMar Studios · Chile</span>
+    <span>También hacemos <a href="/">apps educativas para niños</a>.</span>
+  </div>
+</footer>
+
+<script>
+/* Entradas al hacer scroll. Cada elemento marcado aparece al entrar en
+   pantalla, y los hermanos se escalonan (--i). Con movimiento reducido no se
+   marca nada. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const main = document.querySelector('main');
+  const suaves = ['.heroe .rotulo', '.heroe-titulo', '.heroe .bajada', '.heroe .acciones', 'section:not(.escena) > .envoltura > .rotulo',
+    'section:not(.escena) h2', 'section:not(.escena) .intro', '.actualizado', '.cierre .acciones', '.correo'];
+  const fondo = ['.terminal', '.noticia', '.etapa', '.hallazgo', '.paso', '.reglas li'];
+  const marcar = (sel, clases) => main.querySelectorAll(sel).forEach((el) => {
+    if (el.closest('.escena') || el.classList.contains('rv')) return;
+    el.classList.add(...clases);
+  });
+  suaves.forEach((q) => marcar(q, ['rv']));
+  fondo.forEach((q) => marcar(q, ['rv', 'rv-fondo']));
+  // Escalonado: posicion entre los hermanos marcados (tope 5).
+  main.querySelectorAll('.rv').forEach((el) => {
+    const hermanos = [...el.parentElement.children].filter((h) => h.classList.contains('rv'));
+    el.style.setProperty('--i', Math.min(5, hermanos.indexOf(el)));
+  });
+  const io = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visto');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  main.querySelectorAll('.rv, .recorrido').forEach((el) => io.observe(el));
+  document.documentElement.classList.add('revelar');
+})();
+</script>
+<script>
+/* La terminal se escribe sola: los comandos letra por letra, las respuestas de
+   golpe, y vuelve a empezar. El texto completo ya esta en el HTML, asi que sin
+   JS o con movimiento reducido se lee entero y quieto. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const pre = document.getElementById('consola');
+  if (!pre) return;
+  const original = pre.innerHTML;
+  const lineas = original.split('\n');
+  const esComando = (l) => l.startsWith('<span class="pr">$</span>');
+  const cursor = '<span class="cursor"></span>';
+  let parado = false;
+  const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Escribe el texto VISIBLE de una linea con etiquetas, letra por letra.
+  const tipear = async (html, previo) => {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    const total = tmp.textContent.length;
+    for (let n = 0; n <= total; n++) {
+      if (parado) return;
+      pre.innerHTML = previo + recortar(html, n) + cursor;
+      await dormir(n < 2 ? 0 : 38 + Math.random() * 40);
+    }
+  };
+  // Deja las primeras n letras visibles de un html sin romper sus etiquetas.
+  const recortar = (html, n) => {
+    let out = '', vistos = 0, i = 0;
+    while (i < html.length && vistos < n) {
+      if (html[i] === '<') { const j = html.indexOf('>', i); out += html.slice(i, j + 1); i = j + 1; continue; }
+      if (html[i] === '&') { const j = html.indexOf(';', i); out += html.slice(i, j + 1); i = j + 1; vistos++; continue; }
+      out += html[i++]; vistos++;
+    }
+    const abiertos = (out.match(/<span/g) || []).length - (out.match(/<\/span>/g) || []).length;
+    return out + '</span>'.repeat(Math.max(0, abiertos));
+  };
+  const ciclo = async () => {
+    while (!parado) {
+      let hecho = '';
+      for (const l of lineas) {
+        if (esComando(l)) { await tipear(l, hecho); await dormir(350); }
+        else { await dormir(l.includes('✖') ? 700 : 160); }
+        hecho += l + '\n';
+        pre.innerHTML = hecho + cursor;
+      }
+      await dormir(5200);
+    }
+  };
+  // Solo corre mientras se ve: fuera de pantalla queda el texto completo.
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && parado !== false) { parado = false; ciclo(); }
+    else if (!e.isIntersecting) { parado = true; pre.innerHTML = original; }
+  });
+  parado = null;
+  io.observe(pre);
+})();
+</script>
+<script>
+/* La escena: los 94 cuadros del clip avanzan con el scroll y, cuando la mano
+   llega al vidrio, se enciende la rejilla laser sobre la vitrina. */
+(() => {
+  const sec = document.getElementById('escena');
+  if (!sec) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = sec.querySelector('.escena-lienzo');
+  const ctx = cv.getContext('2d');
+  const N = 94, FPS = 12, DUR = N / FPS;              // 94 cuadros = 7,83 s
+  const IW = 1280, IH = 720;
+  // Frente de la vitrina, en fracciones del cuadro (medido sobre el clip).
+  const V = { x0: 0.381, x1: 0.617, y0: 0.395, y1: 0.757 };
+  const raiz = document.documentElement;
+  const cuadros = new Array(N);
+  const ruta = (i) => 'escena/' + String(i + 1).padStart(3, '0') + '.webp';
+  const cargar = (i) => new Promise((ok) => {
+    const im = new Image();
+    im.onload = () => { cuadros[i] = im; ok(); };
+    im.onerror = () => ok();
+    im.src = ruta(i);
+  });
+  const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  let W = 0, H = 0, dpr = 1, actual = 0, meta = 0, visible = false, vivo = false;
+  const medir = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  // Encuadre: en pantalla ancha el cuadro cubre todo; en telefono vertical se
+  // agranda y se centra entre la vitrina y la mano, con negro arriba y abajo.
+  const encuadre = () => {
+    if (W / H >= 1) {
+      const s = Math.max(W / IW, H / IH);
+      return { s, x: (W - IW * s) * 0.52, y: (H - IH * s) / 2 };
+    }
+    const s = Math.max(W / IW, (H * 0.5) / IH);
+    const x = Math.min(0, Math.max(W - IW * s, W / 2 - 0.53 * IW * s));
+    return { s, x, y: H * 0.52 - (IH * s) / 2 };
+  };
+  const dibujar = (tv, ahora) => {
+    let i = Math.min(N - 1, Math.max(0, Math.round(tv * FPS)));
+    while (i > 0 && !cuadros[i]) i--;
+    const im = cuadros[i];
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    if (!im) return;
+    const e = encuadre(), w = IW * e.s, h = IH * e.s;
+    ctx.drawImage(im, e.x, e.y, w, h);
+    if (e.y > 0) {   // funde los bordes del cuadro con el negro (telefono)
+      const f = h * 0.14;
+      let g = ctx.createLinearGradient(0, e.y, 0, e.y + f);
+      g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, e.y, W, f);
+      g = ctx.createLinearGradient(0, e.y + h - f, 0, e.y + h);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+      ctx.fillStyle = g; ctx.fillRect(0, e.y + h - f, W, f);
+    }
+    // La rejilla: se enciende cuando los dedos llegan al vidrio (1,5-1,9 s),
+    // parpadea al prender y queda en reposo cuando la mano ya se fue.
+    let a = suave(1.5, 1.9, tv) * (1 - 0.55 * suave(6.9, 7.8, tv));
+    if (a <= 0.001) return;
+    if (tv < 2.1) a *= 0.6 + 0.4 * Math.abs(Math.sin(ahora * 0.05));
+    const X0 = e.x + V.x0 * w, X1 = e.x + V.x1 * w, Y0 = e.y + V.y0 * h, Y1 = e.y + V.y1 * h;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = `rgba(255,40,50,${0.07 * a})`;
+    ctx.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
+    ctx.shadowColor = 'rgba(255,40,50,0.9)';
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = Math.max(1, w / 1600);
+    ctx.strokeStyle = `rgba(255,70,75,${0.5 * a})`;
+    ctx.beginPath();
+    for (let k = 1; k < 10; k++) { const y = Y0 + (Y1 - Y0) * k / 10; ctx.moveTo(X0, y); ctx.lineTo(X1, y); }
+    for (let k = 1; k < 8; k++) { const x = X0 + (X1 - X0) * k / 8; ctx.moveTo(x, Y0); ctx.lineTo(x, Y1); }
+    ctx.stroke();
+    ctx.lineWidth = Math.max(1.5, w / 700);
+    ctx.strokeStyle = `rgba(255,80,85,${0.95 * a})`;
+    ctx.strokeRect(X0, Y0, X1 - X0, Y1 - Y0);
+    // Barrido: una franja que recorre el vidrio de arriba abajo.
+    const yb = Y0 + ((ahora / 1800) % 1) * (Y1 - Y0);
+    const gb = ctx.createLinearGradient(0, yb - 18, 0, yb + 4);
+    gb.addColorStop(0, 'rgba(255,40,50,0)'); gb.addColorStop(1, `rgba(255,90,95,${0.35 * a})`);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = gb; ctx.fillRect(X0, yb - 18, X1 - X0, 22);
+    ctx.restore();
+  };
+  const progreso = () => {
+    const r = sec.getBoundingClientRect();
+    const recorrido = r.height - innerHeight;
+    return recorrido > 0 ? Math.min(1, Math.max(0, -r.top / recorrido)) : 0;
+  };
+  const textos = (tv) => {
+    sec.style.setProperty('--t2', suave(2.0, 2.7, tv).toFixed(3));
+    sec.style.setProperty('--pista', (1 - suave(0.05, 0.6, tv)).toFixed(3));
+  };
+  const bucle = (ahora) => {
+    if (!visible) { vivo = false; return; }
+    meta = progreso() * DUR;
+    actual += (meta - actual) * 0.2;
+    if (Math.abs(meta - actual) < 0.004) actual = meta;
+    dibujar(actual, ahora);
+    textos(actual);
+    requestAnimationFrame(bucle);
+  };
+
+  medir();
+  new ResizeObserver(() => { medir(); if (quieto) dibujar(3.3, 0); }).observe(cv);
+  if (quieto) {
+    // Un cuadro quieto: la mano en el vidrio y la rejilla encendida.
+    cargar(39).then(() => { dibujar(3.3, 0); raiz.classList.add('escena-lista'); });
+    return;
+  }
+  raiz.classList.add('escena-viva');
+  cargar(0).then(() => {
+    raiz.classList.add('escena-lista');
+    dibujar(0, 0);
+    // El resto en orden, de a pocos, para no tapar la red al cargar la pagina.
+    let i = 1;
+    const siguiente = () => { if (i >= N) return; const tanda = []; for (let k = 0; k < 6 && i < N; k++, i++) tanda.push(cargar(i)); Promise.all(tanda).then(siguiente); };
+    siguiente();
+  });
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (visible && !vivo) { vivo = true; requestAnimationFrame(bucle); }
+  }).observe(sec);
+})();
+</script>
+</body>
+</html>

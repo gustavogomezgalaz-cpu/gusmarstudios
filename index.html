@@ -990,6 +990,25 @@ a.estado:hover { color: #fff; }
      mandaba el copyright solo a un tercer renglon. Todo a la izquierda. */
   .pie-fila { justify-content: flex-start; gap: 10px 20px; }
 }
+
+/* ---------- Las dos lineas del estudio ---------- */
+.lineas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: clamp(40px, 6vw, 72px) 0; }
+.linea {
+  display: flex; flex-direction: column; gap: 10px; padding: 28px 26px; border-radius: 20px;
+  text-decoration: none; color: var(--texto); background: rgba(255,255,255,.025);
+  border: 1px solid rgba(255,255,255,.08); transition: border-color .25s ease, transform .25s ease;
+}
+.linea:hover { transform: translateY(-2px); }
+.linea-edu:hover { border-color: var(--acento); }
+.linea-seg:hover { border-color: #FF4D52; }
+.linea-tag { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.linea-edu .linea-tag { color: var(--acento-claro); }
+.linea-seg .linea-tag { color: #FF4D52; }
+.linea-titulo { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.02em; line-height: 1.15; }
+.linea-texto { color: var(--suave); font-size: 16px; line-height: 1.55; }
+.linea-ir { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 15px; }
+@media (max-width: 720px) { .lineas { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .linea { transition: none; } .linea:hover { transform: none; } }
 </style>
 <style>
 /* ---------- Océano detrás de la portada (prototipo) ---------- */
@@ -1069,6 +1088,7 @@ a.estado:hover { color: #fff; }
         <a href="#apps">El ecosistema</a>
         <a href="#principios">La tesis</a>
         <a href="#proceso">Cómo se nota</a>
+        <a href="/seguridad/">Ciberseguridad</a>
       </div>
       <!-- Era "Hablemos" -> #contacto. Vuelve cuando exista el correo. -->
       <a href="#apps" class="boton-nav">Ver las apps</a>
@@ -1189,6 +1209,26 @@ a.estado:hover { color: #fff; }
         <div><span><span class="marca"><img src="iconos/matibu.webp" alt="" width="52" height="52" loading="lazy"></span>Matibu · matemáticas</span><span><span class="marca"><img src="iconos/cavila.webp" alt="" width="52" height="52" loading="lazy"></span>Cavila · lógica</span><span><span class="marca"><img src="iconos/lunabu.webp" alt="" width="52" height="52" loading="lazy"></span>Lunabu · preescolar</span><span><span class="marca"><img src="iconos/cronobu.webp" alt="" width="52" height="52" loading="lazy"></span>Cronobu · historia</span><span><span class="marca"><img src="iconos/anticipa.webp" alt="" width="52" height="52" loading="lazy"></span>Anticipa · rutinas</span><span><span class="marca"><img src="iconos/dilojugando.webp" alt="" width="52" height="52" loading="lazy"></span>Dilo Jugando · pronunciación</span><span><span class="marca"><img src="iconos/silabu.webp" alt="" width="52" height="52" loading="lazy"></span>Silabu · lectura</span><span><span class="marca"><img src="iconos/palabu.webp" alt="" width="52" height="52" loading="lazy"></span>Palabu · lenguaje</span><span><span class="marca"><img src="iconos/dormibu.webp" alt="" width="52" height="52" loading="lazy"></span>Dormibu · cuentos</span><span><span class="marca"><img src="iconos/terrabu.webp" alt="" width="52" height="52" loading="lazy"></span>Terrabu · ciencias</span></div>
       </div>
     </div>
+
+    <!-- ═══ LAS DOS LINEAS DEL ESTUDIO (30-11-2026) ═══
+         El estudio hace dos cosas: apps educativas y ciberseguridad para tiendas
+         online. Cada una vive en su propia seccion (las apps aca abajo, la
+         seguridad en /seguridad/) y esta franja es la puerta a las dos. Las
+         direcciones de las apps NO cambian: correos, QR y fichas apuntan a ellas. -->
+    <section class="ancho lineas" aria-label="Lo que hacemos">
+      <a class="linea linea-edu" href="#apps" data-rise>
+        <span class="linea-tag">Educación</span>
+        <span class="linea-titulo">Apps que enseñan</span>
+        <span class="linea-texto">Apps para niños de 2 a 12 años que se adaptan a cómo aprende cada uno.</span>
+        <span class="linea-ir">Ver las apps ↓</span>
+      </a>
+      <a class="linea linea-seg" href="/seguridad/" data-rise>
+        <span class="linea-tag">Ciberseguridad</span>
+        <span class="linea-titulo">Te ayudamos a proteger tu negocio</span>
+        <span class="linea-texto">Revisamos la seguridad de las compras de tu tienda online para que nadie pague menos, se lleve más ni se dé permisos que no le tocan.</span>
+        <span class="linea-ir">Proteger mi tienda →</span>
+      </a>
+    </section>
 
     <section id="apps" class="ancho" style="padding-block:clamp(48px,7vw,88px) clamp(72px,10vw,120px)">
       <!-- El rotulo NO repite el titulo: en las otras secciones el rotulo nombra
