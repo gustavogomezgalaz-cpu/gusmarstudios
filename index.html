@@ -1147,9 +1147,10 @@ a.estado:hover { color: #fff; }
         </div>
 
         <!-- ═══ EL ORDEN NO ES CAPRICHO, Y NO ES ALFABETICO ═══
-             Primero las SEIS que estan en Google Play, en el orden en que
+             Primero las OCHO que estan en Google Play, en el orden en que
              llegaron (Matibu 13-08, Cavila 07-09, Lunabu, Cronobu y Anticipa
-             el 30-09, y Dilo Jugando el 04-10). Al final las que todavia no se
+             el 30-09, Dilo Jugando el 04-10, y Palabu y Dormibu, encendidas
+             en la web el 30-11). Al final las que todavia no se
              pueden bajar, y la ultima Terrabu, que es la que mas lejos esta: no
              la tiene instalada ni un tester.
 
@@ -1333,55 +1334,42 @@ a.estado:hover { color: #fff; }
           </div>
         </li>
 
-        <li class="app" data-rise style="--tinte:#18A9A5;--tinte-borde:rgba(16,125,122,.6);--tinte-fondo:rgba(16,125,122,.12)">
-          <div class="app-cabeza">
-            <span class="icono"><img src="iconos/silabu.webp" alt="Icono de Silabu" width="256" height="256" loading="lazy"></span>
-            <div><h3>Silabu</h3><span class="edad">4 a 7 años</span></div>
-          </div>
-          <p>Aprender a leer en español, letra por letra y con la voz por delante.</p>
-          <div class="app-enlaces">
-            <span class="estado"><span class="punto" aria-hidden="true"></span>En desarrollo</span>
-            <span class="proximo" aria-disabled="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.4v17.2a1 1 0 0 0 1.52.86l14.2-8.6a1 1 0 0 0 0-1.72L6.52 2.54A1 1 0 0 0 5 3.4z"/></svg>
-              Próximamente en Google Play
-            </span>
-          </div>
-        </li>
-
         <li class="app" data-rise style="--tinte:#E04A44;--tinte-borde:rgba(198,47,42,.6);--tinte-fondo:rgba(198,47,42,.12)">
           <div class="app-cabeza">
             <span class="icono"><img src="iconos/palabu.webp" alt="Icono de Palabu" width="256" height="256" loading="lazy"></span>
             <div><h3><a href="palabu/">Palabu</a></h3><span class="edad">6 a 12 años</span></div>
           </div>
           <p>Lenguaje: de la palabra suelta al texto completo, en 55 temas.</p>
-          <!-- 🚨 Palabu YA TIENE PAGINA pero NO tiene ficha: el 04-10-2026 esta
-               en revision para produccion y su ficha publica todavia da 404.
-               Son dos cosas distintas y por eso los dos enlaces dicen cosas
-               distintas: "Ver la app" lleva a la pagina de acá, y el estado
-               sigue diciendo "En desarrollo" porque es lo que el visitante
-               puede HACER hoy, que es mirar y no bajar.
-               Lo enciende `node scripts/app-a-produccion.mjs palabu` el dia que
-               la ficha responda 200 y su og:title diga Palabu. -->
           <div class="app-enlaces">
             <a class="ficha" href="palabu/">
               Ver la app
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
             </a>
-            <span class="estado"><span class="punto" aria-hidden="true"></span>En desarrollo</span>
+            <a class="estado" href="https://play.google.com/store/apps/details?id=cl.palabu.lenguaje" rel="noopener"><span class="punto" aria-hidden="true"></span>Google Play</a>
           </div>
         </li>
 
-        <!-- 🚨 Dormibu SI esta en Play Console, pero sigue en "En desarrollo" y
-             esta bien: no hay testers invitados todavia, asi que el enlace de
-             prueba cerrada no le sirve a nadie. El estado habla de lo que el
-             visitante puede HACER, no de en que pantalla de la consola esta.
-             Pasa a "Prueba cerrada" el dia que ese enlace deje entrar. -->
         <li class="app" data-rise style="--tinte:#F2C46B;--tinte-borde:rgba(242,196,107,.55);--tinte-fondo:rgba(242,196,107,.12)">
           <div class="app-cabeza">
             <span class="icono"><img src="iconos/dormibu.webp" alt="Icono de Dormibu" width="256" height="256" loading="lazy"></span>
             <div><h3>Dormibu</h3><span class="edad">2 a 8 años</span></div>
           </div>
           <p>Cuentos para dormir, con el nombre del niño y una voz que baja el ritmo.</p>
+          <div class="app-enlaces">
+            <a class="estado" href="https://play.google.com/store/apps/details?id=cl.dormibu.cuentos" rel="noopener"><span class="punto" aria-hidden="true"></span>Google Play</a>
+            <a class="ficha" href="https://play.google.com/store/apps/details?id=cl.dormibu.cuentos" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.4v17.2a1 1 0 0 0 1.52.86l14.2-8.6a1 1 0 0 0 0-1.72L6.52 2.54A1 1 0 0 0 5 3.4z"/></svg>
+              Descargar
+            </a>
+          </div>
+        </li>
+
+        <li class="app" data-rise style="--tinte:#18A9A5;--tinte-borde:rgba(16,125,122,.6);--tinte-fondo:rgba(16,125,122,.12)">
+          <div class="app-cabeza">
+            <span class="icono"><img src="iconos/silabu.webp" alt="Icono de Silabu" width="256" height="256" loading="lazy"></span>
+            <div><h3>Silabu</h3><span class="edad">4 a 7 años</span></div>
+          </div>
+          <p>Aprender a leer en español, letra por letra y con la voz por delante.</p>
           <div class="app-enlaces">
             <span class="estado"><span class="punto" aria-hidden="true"></span>En desarrollo</span>
             <span class="proximo" aria-disabled="true">

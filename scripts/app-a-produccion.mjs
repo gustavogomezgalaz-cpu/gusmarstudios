@@ -26,6 +26,7 @@ const PAQUETES = {
   dilojugando: 'cl.dilojugando.pronunciacion',
   cronobu: 'cl.cronobu.historia',
   palabu: 'cl.palabu.lenguaje',
+  dormibu: 'cl.dormibu.cuentos',
 };
 
 /* Con que palabra tiene que empezar el og:title para creerle a Play. Ver el
@@ -39,6 +40,7 @@ const NOMBRES = {
   dilojugando: 'Dilo Jugando',
   cronobu: 'Cronobu',
   palabu: 'Palabu',
+  dormibu: 'Dormibu',
 };
 
 const app = (process.argv[2] || '').toLowerCase();
