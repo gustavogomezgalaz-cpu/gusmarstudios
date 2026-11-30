@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciberseguridad para tiendas online · GusMar Studios</title>
-<meta name="description" content="Revisamos la seguridad de las compras de tu tienda online: precios, carrito, cupones, pagos, roles y cuentas. Te entregamos lo que encontramos y cómo resolverlo.">
+<title>Ciberseguridad para negocios que venden en línea · GusMar Studios</title>
+<meta name="description" content="Revisamos la seguridad de las ventas en línea de tu negocio: precios, carrito, cupones, pagos, roles y cuentas. Te entregamos lo que encontramos y cómo resolverlo.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gusmarstudios.com/seguridad/">
 <meta name="theme-color" content="#060708">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GusMar Studios">
 <meta property="og:title" content="Te ayudamos a proteger tu negocio.">
-<meta property="og:description" content="Ciberseguridad para tiendas online: revisamos que cada compra en tu tienda sea segura y te mostramos cómo cerrar cada puerta.">
+<meta property="og:description" content="Ciberseguridad para negocios que venden en línea: revisamos que cada venta sea segura y te mostramos cómo cerrar cada puerta.">
 <meta property="og:url" content="https://gusmarstudios.com/seguridad/">
 <meta property="og:locale" content="es_CL">
 <meta property="og:image" content="https://gusmarstudios.com/og.png">
@@ -183,16 +183,50 @@ section { padding: 96px 0; border-top: 1px solid var(--linea); }
 h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; max-width: 22ch; }
 .intro { margin: 18px 0 0; max-width: 62ch; color: var(--suave); }
 
-/* Noticias reales: fecha y medio en mono, titular propio, enlace a la fuente. */
-.noticias { margin: 44px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.noticia { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px; background: var(--panel); border: 1px solid var(--linea); border-top: 2px solid var(--rojo); border-radius: 4px 4px 10px 10px; }
-.noticia .meta { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--tenue); }
-.noticia .meta span { color: var(--tenue); opacity: .8; }
-.noticia h3 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
-.noticia p { margin: 0; color: var(--suave); font-size: 15px; line-height: 1.55; }
-.noticia a { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 13px; color: var(--texto); text-decoration: none; }
+/* Noticias reales, como un cable de agencia: barra "en vivo", galeria que se
+   desliza, cada nota con medio, fecha, pais y sector. Titular propio y enlace. */
+.cable { margin: 40px 0 0; border: 1px solid var(--linea); border-radius: 12px; background: var(--panel); overflow: hidden; }
+.cable-barra { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--linea); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); background: linear-gradient(90deg, var(--rojo-tenue), transparent 55%); }
+.en-vivo { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 4px; background: var(--rojo); color: #fff; font-weight: 700; letter-spacing: .12em; }
+.en-vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: latido 1.4s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .25; } }
+.cable-barra .cuenta { color: var(--texto); }
+.cable-barra .espaciador { flex: 1; }
+.cable-flechas { display: flex; gap: 8px; }
+.cable-flechas button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--linea-2); background: var(--fondo); color: var(--texto); font: inherit; font-size: 16px; cursor: pointer; transition: border-color .2s ease, color .2s ease, opacity .2s ease; }
+.cable-flechas button:hover:not(:disabled) { border-color: var(--rojo); color: var(--rojo); }
+.cable-flechas button:disabled { opacity: .3; cursor: default; }
+.cable-flechas button:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
+.noticias { display: flex; gap: 14px; margin: 0; padding: 18px 16px 20px; list-style: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.noticias::-webkit-scrollbar { display: none; }
+.noticia { flex: 0 0 min(330px, 82vw); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 0 0 18px; background: var(--fondo); border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+.noticia .medio { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px dashed var(--linea-2); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--tenue); }
+.noticia .medio b { color: var(--texto); font-weight: 600; letter-spacing: .04em; }
+.noticia .etiquetas { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 16px 0; }
+.noticia .etiquetas span { padding: 3px 8px; border-radius: 4px; border: 1px solid var(--linea-2); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+.noticia .etiquetas .sector { border-color: rgba(255, 59, 63, .35); color: var(--rojo); background: var(--rojo-tenue); }
+.noticia h3 { margin: 0; padding: 0 16px; font-family: var(--display); font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.16; text-wrap: balance; }
+.noticia p { margin: 0; padding: 0 16px; color: var(--suave); font-size: 15px; line-height: 1.55; }
+.noticia a { margin-top: auto; padding: 6px 16px 0; font-family: var(--mono); font-size: 13px; color: var(--texto); text-decoration: none; }
 .noticia a:hover { color: var(--rojo); }
+.noticia a span { color: var(--tenue); }
+.cable-progreso { height: 2px; background: var(--linea); }
+.cable-progreso i { display: block; height: 100%; width: 0; background: var(--rojo); transition: width .2s linear; }
 .actualizado { margin: 18px 0 0; font-size: 12px; color: var(--tenue); }
+
+/* Franjas de video (Flow/Veo): ilustraciones, no datos. Sin sonido y en bucle;
+   con movimiento reducido se queda la imagen fija. */
+.franja { position: relative; padding: 0; border-top: 1px solid var(--linea); background: #000; overflow: hidden; }
+.franja video, .franja img.poster { display: block; width: 100%; height: clamp(320px, 56vw, 640px); object-fit: cover; }
+.franja::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--fondo) 0%, transparent 22%, transparent 55%, rgba(6,7,8,.92) 100%); pointer-events: none; }
+.franja .leyenda { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(28px, 6vw, 64px); }
+.franja .leyenda p { margin: 0; max-width: 20ch; font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4vw, 52px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+.franja .leyenda p em { font-style: normal; color: var(--rojo); }
+.ilustracion { position: absolute; z-index: 1; top: 18px; right: 20px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.cierre { position: relative; overflow: hidden; }
+.cierre .fondo-mapa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
+.cierre::before { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 55%, rgba(6,7,8,.55), var(--fondo) 78%); pointer-events: none; }
+.cierre .envoltura { position: relative; z-index: 1; padding-block: 60px; }
 
 /* Bitacora: lo que se revisa en cada compra, corriendo como un monitor. */
 .bitacora { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); background: var(--panel); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -274,7 +308,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
   .revelar .recorrido.visto::before { transform: scaleY(1); }
   .etapa { padding: 0 0 22px; }
   .etapa .tarjeta { height: auto; margin-left: 36px; margin-top: 12px; }
-  .pasos, .noticias { grid-template-columns: 1fr 1fr; }
+  .pasos { grid-template-columns: 1fr 1fr; }
   .reglas { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
@@ -283,7 +317,8 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
   .heroe { padding: 44px 0 64px; }
   .bajada { font-size: 17px; }
   section { padding: 68px 0; }
-  .pasos, .noticias { grid-template-columns: 1fr; }
+  .pasos { grid-template-columns: 1fr; }
+  .cable-barra .fuente-total { display: none; }
   .terminal pre { font-size: 12.5px; min-height: 300px; }
   .hallazgo dl { grid-template-columns: 1fr; gap: 2px 0; }
   .hallazgo dd { margin-bottom: 10px; }
@@ -293,6 +328,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
   .glitch::before, .glitch::after { animation: none; }
   .terminal .cursor { animation: none; }
   .bitacora-pista { animation: none; }
+  .en-vivo::before { animation: none; }
   .boton { transition: none; }
 }
 </style>
@@ -318,7 +354,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
       <a href="#como-trabajamos">Cómo trabajamos</a>
       <a href="/">Apps educativas</a>
     </div>
-    <a class="boton chico" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20tienda%20online">Escríbenos</a>
+    <a class="boton chico" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20negocio">Escríbenos</a>
   </nav>
 </header>
 
@@ -335,7 +371,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
       <img class="escena-poster" src="escena/040.webp" alt="" width="1280" height="720" fetchpriority="high">
       <canvas class="escena-lienzo" aria-hidden="true"></canvas>
       <div class="escena-texto escena-t1">
-        <span class="rotulo">ciberseguridad para tiendas online</span>
+        <span class="rotulo">ciberseguridad para negocios</span>
         <h1>Te ayudamos a proteger tu negocio.</h1>
       </div>
       <div class="escena-texto escena-t2" aria-hidden="true">
@@ -352,12 +388,12 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
         <span class="rotulo">lo que hacemos</span>
         <h2 class="heroe-titulo">Tu producto se vende al precio que tú pones.</h2>
         <p class="bajada">
-          Revisamos la seguridad de tu tienda online para que cada venta se cobre como
+          Revisamos la seguridad de tu negocio en línea para que cada venta se cobre como
           corresponde: el carrito, los precios, los cupones, el pago y las cuentas de tus
           clientes. Si encontramos una puerta abierta, te mostramos cómo cerrarla.
         </p>
         <div class="acciones">
-          <a class="boton" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20tienda%20online">Protejamos tu tienda</a>
+          <a class="boton" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20negocio">Protejamos tu negocio</a>
           <a class="boton fantasma" href="#que-probamos">Qué probamos</a>
         </div>
       </div>
@@ -366,7 +402,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
            movimiento reducido se ve completa: el contenido esta en el HTML. -->
       <figure class="terminal">
         <div class="terminal-barra" aria-hidden="true"><i></i><i></i><i></i><span>prueba — carrito</span></div>
-        <pre id="consola" aria-label="Ejemplo de ataque al carrito: alguien intercepta la compra de un producto, cambia el precio de 49.990 a 3 pesos y la tienda la rechaza"><span class="pr">$</span> <span class="cmd">interceptar --tienda tienda-demo</span>
+        <pre id="consola" aria-label="Ejemplo de ataque al carrito: alguien intercepta la compra de un producto, cambia el precio de 49.990 a 3 pesos y el sistema la rechaza"><span class="pr">$</span> <span class="cmd">interceptar --sitio negocio-demo</span>
 <span class="pr">&gt;</span> POST /carrito/pagar
   { "producto": "SKU-2041",
     "cantidad": 1,
@@ -378,7 +414,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
 <span class="pr">$</span> <span class="cmd">enviar</span>
 <span class="mal">✖ 409  precio no coincide con el catálogo</span>
 <span class="bien">✔ pedido rechazado · intento registrado</span></pre>
-        <figcaption>Así se ve un ataque al carrito. Nuestro trabajo es que tu tienda conteste así.</figcaption>
+        <figcaption>Así se ve un ataque al carrito. Nuestro trabajo es que tu sistema conteste así.</figcaption>
       </figure>
     </div>
   </div>
@@ -418,33 +454,41 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
   <section id="hoy" class="hoy">
     <div class="envoltura">
       <span class="rotulo">lo que está pasando</span>
-      <h2>Este año les pasó a tiendas de todos los tamaños.</h2>
-      <p class="intro">Casos reales de 2026, contados por la prensa. Ninguno necesitó romper la tienda: les bastó una puerta abierta.</p>
-      <div class="noticias">
-        <article class="noticia">
-          <p class="meta"><time datetime="2026-11-02">02·11·2026</time> · The Clinic</p>
-          <h3>$79 millones en compras con tarjetas robadas en Lider.cl</h3>
-          <p>Probaban varias tarjetas robadas en un mismo pedido hasta que una pasaba. El antifraude frenó otros 693 intentos.</p>
-          <a href="https://www.theclinic.cl/2026/11/02/walmart-chile-detecta-fraude-en-compras-por-internet-transacciones-no-autorizadas-causaron-un-perjuicio-de-79-millones/" rel="noopener" target="_blank">Leer la nota →</a>
-        </article>
-        <article class="noticia">
-          <p class="meta"><time datetime="2026-09-22">22·09·2026</time> · Forbes Argentina</p>
-          <h3>600.000 tarjetas copiadas en el momento de pagar</h3>
-          <p>Un atacante automatizó con IA la inyección de código que copia las tarjetas en las páginas de pago de más de 100 sitios.</p>
-          <a href="https://www.forbesargentina.com/innovacion/utilizo-inteligencia-artificial-atacar-mas-100-empresas-robo-600000-numeros-tarjetas-credito-n98451" rel="noopener" target="_blank">Leer la nota →</a>
-        </article>
-        <article class="noticia">
-          <p class="meta"><time datetime="2026-11-02">02·11·2026</time> · SecurityWeek <span>(en inglés)</span></p>
-          <h3>Revolve: las tarjetas guardadas de 200.000 clientes</h3>
-          <p>Entraron a la tienda de moda y se llevaron nombre, dirección y datos de la tarjeta que los clientes tenían guardada en su cuenta.</p>
-          <a href="https://www.securityweek.com/revolve-data-breach-impacts-at-least-180000-people/" rel="noopener" target="_blank">Leer la nota →</a>
-        </article>
-        <article class="noticia">
-          <p class="meta"><time datetime="2026-09-21">21·09·2026</time> · BleepingComputer <span>(en inglés)</span></p>
-          <h3>BigCommerce: la puerta fue una app instalada en la tienda</h3>
-          <p>Robaron la clave de una app de terceros y desde ahí sacaron los datos de los clientes de varias tiendas.</p>
-          <a href="https://bleepingcomputer.com/news/security/bigcommerce-alerts-merchants-of-data-breach-linked-to-ribon-apps" rel="noopener" target="_blank">Leer la nota →</a>
-        </article>
+      <h2>Este año les pasó a bancos, aerolíneas, hospitales y comercios.</h2>
+      <p class="intro">Casos reales de 2026, contados por la prensa, con el enlace a cada nota. A muchos no les rompieron el sitio: les bastó una puerta abierta.</p>
+      <div class="cable" role="region" aria-label="Noticias de ataques a negocios en 2026">
+        <div class="cable-barra">
+          <span class="en-vivo">en el mundo</span>
+          <span class="cuenta"><span data-total>19</span> casos de 2026</span>
+          <span class="fuente-total">resumen de prensa · con enlace a cada nota</span>
+          <span class="espaciador"></span>
+          <div class="cable-flechas">
+            <button type="button" data-ir="-1" aria-label="Noticias anteriores">←</button>
+            <button type="button" data-ir="1" aria-label="Más noticias">→</button>
+          </div>
+        </div>
+        <ul class="noticias" tabindex="0">
+          <li class="noticia"><div class="medio"><b>CriptoNoticias</b><time datetime="2026-11-29">29·11·2026</time></div><div class="etiquetas"><span class="sector">fintech</span><span>Chile, Colombia y Perú</span></div><h3>Hackeo al exchange chileno Buda expone datos de 190.000 personas</h3><p>Entraron a su sistema contable con la clave de un colaborador externo; salieron nombres e identificaciones.</p><a href="https://www.criptonoticias.com/seguridad-bitcoin/buda-sufre-hackeo-expone-datos-190-000-personas/" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>Telemundo</b><time datetime="2026-11-28">28·11·2026</time></div><div class="etiquetas"><span class="sector">aviación militar</span><span>EE. UU.</span></div><h3>Hackean la nube de la Fuerza Aérea de Estados Unidos</h3><p>El Pentágono confirmó el ataque, ocurrido a inicios de 2026, y dice que no se comprometió la seguridad.</p><a href="https://telemundo.com/noticias/noticias-telemundo/estados-unidos/fuerza-aerea-pentagono-hackeo-ciberataque-rcna611708" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>Infobae</b><time datetime="2026-11-28">28·11·2026</time></div><div class="etiquetas"><span class="sector">gobierno</span><span>Reino Unido</span></div><h3>Ciberataque golpea al Ministerio de Trabajo y Pensiones británico</h3><p>Procesa 2,5 millones de pagos al día y su portal quedó caído; dice no tener pruebas de fuga.</p><a href="https://www.infobae.com/america/mundo/2026/11/28/el-gobierno-britanico-reconocio-que-sufrio-un-ciberataque-contra-el-ministerio-de-trabajo-y-pensiones/" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>BioBioChile</b><time datetime="2026-11-25">25·11·2026</time></div><div class="etiquetas"><span class="sector">gobierno</span><span>Chile</span></div><h3>Cancillería chilena admite que sufrió y contuvo un ciberataque</h3><p>Dice que lo neutralizó y opera con normalidad; no aclaró si se comprometió información.</p><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/11/25/cancilleria-confirma-que-neutralizo-ciberataque-en-medio-de-alertas-por-la-seguridad-nacional.shtml" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>MobileSyrup</b><time datetime="2026-11-23">23·11·2026</time></div><div class="etiquetas"><span class="sector">telecomunicaciones</span><span>Canadá</span></div><h3>Intruso accede a datos de clientes de Bell, gigante canadiense</h3><p>Nombres, direcciones, teléfonos, correos y datos de cuenta de Bell y Virgin Plus; sin datos bancarios.</p><a href="https://mobilesyrup.com/2026/11/23/bell-data-breach/" rel="noopener" target="_blank">Leer la nota → <span>(en inglés)</span></a></li>
+          <li class="noticia"><div class="medio"><b>Telemundo</b><time datetime="2026-11-19">19·11·2026</time></div><div class="etiquetas"><span class="sector">banca</span><span>EE. UU.</span></div><h3>JPMorgan Chase: atacan a sus proveedores y exponen datos de clientes</h3><p>Accedieron a datos de marketing con nombres y correos; ofrecerá monitoreo de crédito.</p><a href="https://www.telemundo51.com/noticias/eeuu/jpmorgan-chase-proveedores-externos-blancos-ciberataque/2852043/" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>BioBioChile</b><time datetime="2026-11-17">17·11·2026</time></div><div class="etiquetas"><span class="sector">salud</span><span>Chile</span></div><h3>Ciberataque deja sin agenda al Hospital Clínico de la U. de Chile</h3><p>Empezó el 14-11 y botó la web y el agendamiento de horas; la atención clínica siguió.</p><a href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/11/17/ciberataque-a-hospital-clinico-de-la-u-de-chile-activa-a-parlamentarios-por-efectos-del-hackeo.shtml" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>Los Tiempos</b><time datetime="2026-11-17">17·11·2026</time></div><div class="etiquetas"><span class="sector">gobierno</span><span>Bolivia</span></div><h3>Bolivia admite hackeos a entidades del Estado con datos a la venta</h3><p>Cancillería y el sistema minero Sinacom confirmaron accesos no autorizados.</p><a href="https://www.lostiempos.com/actualidad/seguridad/20261117/gobierno-confirma-ciberataque-entidades-del-estado" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>Revista E&amp;N (EFE)</b><time datetime="2026-11-04">04·11·2026</time></div><div class="etiquetas"><span class="sector">aviación</span><span>Asia</span></div><h3>Brecha en el proveedor Amadeus expone reservas de aerolíneas asiáticas</h3><p>Unos 92.000 clientes de JAL y 53.000 reservas de Cathay, con documentos de viaje.</p><a href="https://www.revistaeyn.com/empresasymanagement/reservas-en-aerolineas-de-asia-son-afectadas-por-una-brecha-de-seguridad-AA32540176" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>The Clinic</b><time datetime="2026-11-02">02·11·2026</time></div><div class="etiquetas"><span class="sector">comercio</span><span>Chile</span></div><h3>$79 millones en compras con tarjetas robadas en Lider.cl</h3><p>Probaban varias tarjetas robadas en un mismo pedido hasta que una pasaba; el antifraude frenó otros 693 intentos.</p><a href="https://www.theclinic.cl/2026/11/02/walmart-chile-detecta-fraude-en-compras-por-internet-transacciones-no-autorizadas-causaron-un-perjuicio-de-79-millones/" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>Emol (EFE)</b><time datetime="2026-11-02">02·11·2026</time></div><div class="etiquetas"><span class="sector">cripto</span><span>global</span></div><h3>Robo a Binance por US$ 6.300 millones, atribuido a Corea del Norte</h3><p>El FBI culpó al grupo TraderTraitor; Binance congeló unos US$ 3.000 millones.</p><a href="https://www.emol.com/noticias/Internacional/2026/11/02/1215874/corea-norte-hackers-binance-ciberataques.html" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>SecurityWeek</b><time datetime="2026-11-02">02·11·2026</time></div><div class="etiquetas"><span class="sector">comercio</span><span>EE. UU.</span></div><h3>Revolve: las tarjetas guardadas de 200.000 clientes</h3><p>Entraron a la tienda de moda y se llevaron nombre, dirección y datos de la tarjeta guardada.</p><a href="https://www.securityweek.com/revolve-data-breach-impacts-at-least-180000-people/" rel="noopener" target="_blank">Leer la nota → <span>(en inglés)</span></a></li>
+          <li class="noticia"><div class="medio"><b>SecurityWeek</b><time datetime="2026-10-26">26·10·2026</time></div><div class="etiquetas"><span class="sector">salud</span><span>EE. UU.</span></div><h3>Ciberataque obliga a hospital de Nuevo México a desviar ambulancias</h3><p>UNM Health canceló citas en más de 30 clínicas; en pantallas aparecieron mensajes de robo de datos.</p><a href="https://www.securityweek.com/cybersecurity-issue-forces-a-major-new-mexico-hospital-to-divert-patients-and-close-clinics/" rel="noopener" target="_blank">Leer la nota → <span>(en inglés)</span></a></li>
+          <li class="noticia"><div class="medio"><b>Expansión</b><time datetime="2026-10-24">24·10·2026</time></div><div class="etiquetas"><span class="sector">videojuegos</span><span>Japón</span></div><h3>Creadores de Resident Evil sufren acceso a 11,7 millones de registros</h3><p>Capcom detectó accesos a 11.774.247 registros, sobre todo correos; a 196 cuentas les cambiaron la clave.</p><a href="https://expansion.mx/tecnologia/2026/10/24/capcom-acceso-no-autorizado-datos-cuentas-usuarios" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>El Español</b><time datetime="2026-10-14">14·10·2026</time></div><div class="etiquetas"><span class="sector">supermercados</span><span>Europa</span></div><h3>Hackers manipulan neveras de supermercados en Francia y el Benelux</h3><p>Subieron la temperatura hasta 50 grados y se botaron toneladas de comida; Ahold Delhaize desconectó web y app.</p><a href="https://www.elespanol.com/omicrono/tecnologia/20261014/hackers-atacan-red-supermercados-no-dinero-datos-busca-paralizar-pais/1003744419009_0.html" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>Xataka México</b><time datetime="2026-10-03">03·10·2026</time></div><div class="etiquetas"><span class="sector">aviación</span><span>México</span></div><h3>Venden en Telegram una base con datos de clientes de Aeroméxico</h3><p>Nombres, correos y teléfonos; la autoridad habla de más de 15 millones de registros.</p><a href="https://www.xataka.com.mx/seguridad/aeromexico-confirma-filtracion-decenas-millones-sus-clientes-peor-que-fue-ano-pasado" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>Forbes Argentina</b><time datetime="2026-09-22">22·09·2026</time></div><div class="etiquetas"><span class="sector">comercio</span><span>global</span></div><h3>600.000 tarjetas copiadas en el momento de pagar</h3><p>Automatizó con IA la inyección de código que copia tarjetas en páginas de pago de más de 100 sitios.</p><a href="https://www.forbesargentina.com/innovacion/utilizo-inteligencia-artificial-atacar-mas-100-empresas-robo-600000-numeros-tarjetas-credito-n98451" rel="noopener" target="_blank">Leer la nota →</a></li>
+          <li class="noticia"><div class="medio"><b>BleepingComputer</b><time datetime="2026-09-21">21·09·2026</time></div><div class="etiquetas"><span class="sector">tiendas en línea</span><span>EE. UU.</span></div><h3>BigCommerce: la puerta fue una app instalada en la tienda</h3><p>Robaron la clave de una app de terceros y sacaron datos de clientes de varias tiendas.</p><a href="https://bleepingcomputer.com/news/security/bigcommerce-alerts-merchants-of-data-breach-linked-to-ribon-apps" rel="noopener" target="_blank">Leer la nota → <span>(en inglés)</span></a></li>
+          <li class="noticia"><div class="medio"><b>Escudo Digital</b><time datetime="2026-08-28">28·08·2026</time></div><div class="etiquetas"><span class="sector">aeropuertos</span><span>Reino Unido</span></div><h3>Aeropuertos de Manchester y Stansted: roban datos de 8,7 millones</h3><p>Correos, teléfonos, patentes y códigos postales de reservas de estacionamiento y wifi; no pagaron el rescate.</p><a href="https://www.escudodigital.com/ciberseguridad/un-ciberataque-expone-los-datos-de-87-millones-de-clientes-de-tres-aeropuertos-britanicos.html" rel="noopener" target="_blank">Leer la nota →</a></li>
+        </ul>
+        <div class="cable-progreso" aria-hidden="true"><i></i></div>
       </div>
       <p class="actualizado mono">actualizado al 30·11·2026</p>
     </div>
@@ -455,7 +499,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
       <span class="rotulo">qué probamos</span>
       <h2>Las trampas que más cuestan pasan al momento de comprar.</h2>
       <p class="intro">
-        Quien ataca una tienda online no siempre quiere romperla: muchas veces solo quiere
+        Quien ataca un negocio en línea no siempre quiere romperlo: muchas veces solo quiere
         comprar distinto de como tú vendes. Recorremos la compra paso a paso, buscando esas
         puertas antes que ellos.
       </p>
@@ -465,7 +509,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
           <span class="nodo">carrito</span>
           <div class="tarjeta">
             <h3>Precios que cambian en el camino</h3>
-            <p>Si el precio viaja desde el navegador, alguien lo edita. Tu tienda tiene que cobrar el que tú pusiste.</p>
+            <p>Si el precio viaja desde el navegador, alguien lo edita. Tu sistema tiene que cobrar el que tú pusiste.</p>
             <p class="ejemplo">Un producto de $49.990, pagado a $3.</p>
             <span class="tecnico">manipulación de parámetros</span>
           </div>
@@ -510,6 +554,13 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
     </div>
   </section>
 
+  <!-- Franja de video (Flow/Veo, 30-11-2026): ilustracion, rotulada como tal. -->
+  <section class="franja" aria-label="Ilustración: una persona encapuchada frente a varios monitores">
+    <video class="video-perezoso" muted loop playsinline preload="none" poster="video/capucha.webp" data-src="video/capucha.mp4" aria-hidden="true"></video>
+    <span class="ilustracion">ilustración</span>
+    <div class="leyenda"><div class="envoltura"><p>Del otro lado, alguien prueba puertas <em>todo el día</em>. Nosotros las probamos primero.</p></div></div>
+  </section>
+
   <section id="informe">
     <div class="envoltura informe-rejilla">
       <div>
@@ -517,8 +568,8 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
         <h2>Cada hallazgo, explicado para quien decide y para quien lo arregla.</h2>
         <p class="intro">
           Un informe con lo que encontramos, qué tan grave es, cuánto te podía costar y los
-          pasos para cerrarlo. Escrito para que lo entienda el dueño de la tienda y lo pueda
-          ejecutar quien la programa.
+          pasos para cerrarlo. Escrito para que lo entienda el dueño del negocio y lo pueda
+          ejecutar quien programa su sistema.
         </p>
       </div>
       <!-- Hallazgo de MUESTRA, con datos de ejemplo y rotulado como tal. -->
@@ -527,7 +578,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
         <div class="cuerpo">
           <h3>El carrito acepta el precio que manda el navegador</h3>
           <dl>
-            <dt>Qué pasa</dt><dd>Al pagar, la tienda usa el precio que llega en la compra en vez del precio de su catálogo.</dd>
+            <dt>Qué pasa</dt><dd>Al pagar, el sistema usa el precio que llega en la compra en vez del precio de su catálogo.</dd>
             <dt>Qué arriesga</dt><dd><b>Cualquier producto se puede pagar al precio que el comprador quiera.</b></dd>
             <dt>Cómo se prueba</dt><dd>Interceptamos la compra, cambiamos el precio y el pedido se creó igual.</dd>
             <dt>Cómo se cierra</dt><dd>Calcular el total en el servidor, con el precio del catálogo, y rechazar el pedido si no coincide.</dd>
@@ -541,28 +592,29 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
   <section id="como-trabajamos">
     <div class="envoltura">
       <span class="rotulo">cómo trabajamos</span>
-      <h2>Revisamos tu tienda paso a paso, sin interrumpir tus ventas.</h2>
+      <h2>Revisamos tu negocio paso a paso, sin interrumpir tus ventas.</h2>
       <ol class="pasos">
-        <li class="paso"><h3>Conversamos</h3><p>Nos cuentas cómo vende tu tienda y acordamos qué se prueba y cuándo.</p></li>
+        <li class="paso"><h3>Conversamos</h3><p>Nos cuentas cómo vende tu negocio y acordamos qué se prueba y cuándo.</p></li>
         <li class="paso"><h3>Revisamos</h3><p>Probamos cada paso de la compra para encontrar por dónde se podría hacer trampa.</p></li>
         <li class="paso"><h3>Te lo explicamos</h3><p>El informe, y una conversación para revisar cada hallazgo contigo y tu equipo.</p></li>
         <li class="paso"><h3>Comprobamos</h3><p>Cuando lo arreglan, volvemos a probar para confirmar que la puerta quedó cerrada.</p></li>
       </ol>
       <ul class="reglas">
         <li><b>Solo con tu autorización</b><span>Por escrito, con el alcance y las fechas acordadas antes de empezar.</span></li>
-        <li><b>Sin dañar tu tienda</b><span>Probamos sin interrumpir tus ventas ni tocar los datos de tus clientes reales.</span></li>
+        <li><b>Sin dañar tu operación</b><span>Probamos sin interrumpir tus ventas ni tocar los datos de tus clientes reales.</span></li>
         <li><b>Confidencial</b><span>Lo que encontramos es tuyo: no se publica ni se comparte con nadie.</span></li>
       </ul>
     </div>
   </section>
 
   <section class="cierre">
+    <video class="fondo-mapa video-perezoso" muted loop playsinline preload="none" poster="video/mapa.webp" data-src="video/mapa.mp4" aria-hidden="true"></video>
     <div class="envoltura">
       <span class="rotulo">¿vendes por internet?</span>
       <h2>Tú vende tranquilo. Nosotros revisamos.</h2>
-      <p class="intro">Cuéntanos de tu tienda y te decimos cómo la podemos probar.</p>
+      <p class="intro">Cuéntanos de tu negocio y te decimos cómo lo podemos probar.</p>
       <div class="acciones">
-        <a class="boton" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20tienda%20online">Protejamos tu tienda</a>
+        <a class="boton" href="mailto:contacto@gusmarstudios.com?subject=Seguridad%20de%20mi%20negocio">Protejamos tu negocio</a>
       </div>
       <p class="correo">o escríbenos a <a href="mailto:contacto@gusmarstudios.com">contacto@gusmarstudios.com</a></p>
     </div>
@@ -585,7 +637,7 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const main = document.querySelector('main');
   const suaves = ['.heroe .rotulo', '.heroe-titulo', '.heroe .bajada', '.heroe .acciones', 'section:not(.escena) > .envoltura > .rotulo',
-    'section:not(.escena) h2', 'section:not(.escena) .intro', '.actualizado', '.cierre .acciones', '.correo'];
+    'section:not(.escena) h2', 'section:not(.escena) .intro', '.actualizado', '.cierre .acciones', '.correo', '.franja .leyenda p'];
   const fondo = ['.terminal', '.noticia', '.etapa', '.hallazgo', '.paso', '.reglas li'];
   const marcar = (sel, clases) => main.querySelectorAll(sel).forEach((el) => {
     if (el.closest('.escena') || el.classList.contains('rv')) return;
@@ -791,6 +843,48 @@ h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size:
     visible = en.isIntersecting;
     if (visible && !vivo) { vivo = true; requestAnimationFrame(bucle); }
   }).observe(sec);
+})();
+</script>
+<script>
+/* Galeria de noticias: flechas que avanzan de a una tarjeta, barra de avance
+   y flechas apagadas en los extremos. Sin JS se desliza igual con el dedo. */
+(() => {
+  const cable = document.querySelector('.cable');
+  if (!cable) return;
+  const pista = cable.querySelector('.noticias');
+  const barra = cable.querySelector('.cable-progreso i');
+  const [antes, despues] = cable.querySelectorAll('.cable-flechas button');
+  cable.querySelector('[data-total]').textContent = pista.children.length;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paso = () => (pista.children[0]?.getBoundingClientRect().width || 300) + 14;
+  const pintar = () => {
+    const max = pista.scrollWidth - pista.clientWidth;
+    const p = max > 0 ? pista.scrollLeft / max : 1;
+    barra.style.width = (Math.max(0.04, p) * 100).toFixed(1) + '%';
+    antes.disabled = pista.scrollLeft <= 2;
+    despues.disabled = pista.scrollLeft >= max - 2;
+  };
+  cable.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => {
+    pista.scrollBy({ left: Number(b.dataset.ir) * paso(), behavior: quieto ? 'auto' : 'smooth' });
+  }));
+  pista.addEventListener('scroll', pintar, { passive: true });
+  addEventListener('resize', pintar);
+  pintar();
+})();
+</script>
+<script>
+/* Videos de las franjas: se cargan al acercarse y se pausan fuera de pantalla.
+   Con movimiento reducido no se cargan: queda la imagen fija (poster). */
+(() => {
+  const videos = document.querySelectorAll('video.video-perezoso');
+  if (!videos.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entradas) => entradas.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) {
+      if (!v.src) { v.src = v.dataset.src; v.load(); }
+      v.play().catch(() => {});
+    } else if (v.src) v.pause();
+  }), { rootMargin: '300px 0px' });
+  videos.forEach((v) => io.observe(v));
 })();
 </script>
 </body>
