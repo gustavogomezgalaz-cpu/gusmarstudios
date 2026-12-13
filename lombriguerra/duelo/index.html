@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Te desafiaron a un duelo en Lombriguerra!</title>
+<meta name="description" content="Toca para entrar al duelo. Si no tienes el juego, descárgalo gratis y el duelo te espera.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a7de1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GusMar Studios">
+<meta property="og:title" content="¡Te desafiaron a un duelo en Lombriguerra!">
+<meta property="og:description" content="Toca para entrar al duelo. Si no tienes el juego, descárgalo gratis y el duelo te espera.">
+<meta property="og:image" content="https://gusmarstudios.com/lombriguerra/icono.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="256">
+<meta property="og:image:height" content="256">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/lombriguerra/icono.png" type="image/png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2433;
+    background: linear-gradient(#2a7de1, #6fb7ff 70%, #ffd27a); padding: 20px; }
+  main { background: #fffaf0; border-radius: 28px; padding: 28px 22px; max-width: 420px; width: 100%;
+    text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+  img { width: 112px; height: 112px; border-radius: 26px; }
+  h1 { font-size: 1.5rem; margin: 14px 0 6px; }
+  p { margin: 6px 0; line-height: 1.4; }
+  .codigo { font: 800 2.4rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .3em;
+    background: #fff; border: 3px dashed #2a7de1; border-radius: 16px; padding: 10px 0 10px .3em; margin: 14px 0 4px; }
+  a.boton, button { display: block; width: 100%; border: 0; border-radius: 18px; padding: 16px; margin-top: 12px;
+    font: 800 1.1rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+  .abrir { background: #e5483b; color: #fff; }
+  .bajar { background: #3bb54a; color: #fff; }
+  .copiar { background: #e9eef7; color: #1d2433; font-size: .95rem; padding: 12px; }
+  .chico { font-size: .85rem; color: #5a6478; margin-top: 14px; }
+  .oculto { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/lombriguerra/icono.png" alt="Lombriguerra">
+  <h1>¡Te desafiaron a un duelo!</h1>
+  <div id="con-codigo" class="oculto">
+    <p>Tu código de duelo:</p>
+    <div class="codigo" id="codigo"></div>
+    <a class="boton abrir" id="abrir" href="#">⚔️ ABRIR EL DUELO</a>
+    <a class="boton bajar" id="bajar" href="#">NO TENGO EL JUEGO: DESCARGARLO GRATIS</a>
+    <button class="copiar" id="copiar" type="button">Copiar el código</button>
+    <p class="chico">Si lo descargas desde aquí, el juego entra solo a este duelo la primera vez que lo abras.</p>
+  </div>
+  <div id="sin-codigo" class="oculto">
+    <p>Este enlace no trae un código de duelo. Pídele a tu amigo que te lo mande de nuevo.</p>
+    <a class="boton bajar" href="https://play.google.com/store/apps/details?id=cl.gusmarstudios.lombriguerra">VER LOMBRIGUERRA EN GOOGLE PLAY</a>
+  </div>
+</main>
+<script>
+  (function () {
+    var PAQUETE = 'cl.gusmarstudios.lombriguerra';
+    var ALFABETO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    var m = /[?&]c=([^&#]*)/.exec(location.search);
+    var c = m ? decodeURIComponent(m[1]).trim().toUpperCase() : '';
+    var valido = c.length === 5 && c.split('').every(function (x) { return ALFABETO.indexOf(x) >= 0; });
+    if (!valido) { document.getElementById('sin-codigo').className = ''; return; }
+    document.getElementById('con-codigo').className = '';
+    document.getElementById('codigo').textContent = c;
+    var play = 'https://play.google.com/store/apps/details?id=' + PAQUETE + '&referrer=' + encodeURIComponent('duelo=' + c);
+    var android = /Android/i.test(navigator.userAgent);
+    // en Android, el intent abre el juego si está instalado y si no, Play con el código
+    var intent = 'intent://gusmarstudios.com/lombriguerra/duelo/?c=' + c + '#Intent;scheme=https;package=' + PAQUETE +
+      ';S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    document.getElementById('abrir').href = android ? intent : play;
+    document.getElementById('bajar').href = play;
+    if (!android) document.getElementById('abrir').className += ' oculto';
+    document.getElementById('copiar').onclick = function () {
+      var b = this;
+      var listo = function () { b.textContent = '¡Copiado!'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(c).then(listo, function () {});
+    };
+  })();
+</script>
+</body>
+</html>

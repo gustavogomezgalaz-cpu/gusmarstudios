@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cl.gusmarstudios.lombriguerra",
+      "sha256_cert_fingerprints": ["E3:A3:88:76:86:7F:98:8A:1C:F0:57:13:59:AC:DD:92:90:41:06:B4:64:4C:B5:79:E5:09:4E:84:88:CC:56:61"]
+    }
+  }
+]
